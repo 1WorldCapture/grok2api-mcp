@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from "@modelcontextprotocol/sdk/types.js";
@@ -27,7 +28,7 @@ async function main(): Promise<void> {
 
   const server = new Server(
     {
-      name: "grok-mcp",
+      name: "grok2api-mcp",
       version: "1.0.0"
     },
     {
@@ -73,7 +74,7 @@ async function main(): Promise<void> {
   const transport = new StdioServerTransport();
   await server.connect(transport);
 
-  log.info("grok-mcp server started on stdio", {
+  log.info("grok2api-mcp server started on stdio", {
     baseUrl: config.grokBaseUrl,
     requestTimeoutMs: config.requestTimeoutMs,
     models: config.models,
@@ -96,7 +97,7 @@ process.on("uncaughtException", (error) => {
 });
 
 main().catch((error) => {
-  log.error("Failed to start grok-mcp", {
+  log.error("Failed to start grok2api-mcp", {
     error: error instanceof Error ? error.message : String(error)
   });
   process.exit(1);

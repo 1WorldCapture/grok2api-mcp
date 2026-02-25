@@ -1,8 +1,8 @@
-# grok-mcp
+# grok2api-mcp
 
+[![npm version](https://img.shields.io/npm/v/grok2api-mcp.svg)](https://www.npmjs.com/package/grok2api-mcp)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
 
 基于 Node.js + TypeScript 的 **MCP (Model Context Protocol) 服务器**，提供 [Grok AI API](https://x.ai/)（X/Twitter 的 AI 模型）接口。该服务器通过 stdio 运行，作为 MCP 客户端（如 Claude Desktop）与 Grok 的 OpenAI 兼容 API 端点之间的桥梁。
 
@@ -22,9 +22,24 @@
 
 ## 安装
 
+### 使用 npx 快速启动
+
 ```bash
-git clone https://github.com/your-username/grok-mcp.git
-cd grok-mcp
+npx grok2api-mcp
+```
+
+### 全局安装
+
+```bash
+npm install -g grok2api-mcp
+grok2api-mcp
+```
+
+### 从源码安装
+
+```bash
+git clone https://github.com/1WorldCapture/grok2api-mcp.git
+cd grok2api-mcp
 npm install
 npm run build
 ```
@@ -67,7 +82,7 @@ npm run build
 ### 运行服务器
 
 ```bash
-GROK_BASE_URL=https://api.x.ai GROK_API_TOKEN=your-token node dist/index.js
+GROK_BASE_URL=https://api.x.ai GROK_API_TOKEN=your-token npx grok2api-mcp
 ```
 
 ### 开发模式
@@ -87,8 +102,24 @@ npm run dev
 {
   "mcpServers": {
     "grok": {
-      "command": "node",
-      "args": ["/path/to/grok-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "grok2api-mcp"],
+      "env": {
+        "GROK_BASE_URL": "https://api.x.ai",
+        "GROK_API_TOKEN": "your-api-token"
+      }
+    }
+  }
+}
+```
+
+或者使用全局安装：
+
+```json
+{
+  "mcpServers": {
+    "grok": {
+      "command": "grok2api-mcp",
       "env": {
         "GROK_BASE_URL": "https://api.x.ai",
         "GROK_API_TOKEN": "your-api-token"
@@ -135,7 +166,7 @@ npm run dev
 ## 项目结构
 
 ```
-grok-mcp/
+grok2api-mcp/
 ├── src/
 │   ├── index.ts        # 主入口 - MCP 服务器设置
 │   ├── config.ts       # 环境变量加载和验证

@@ -1,8 +1,8 @@
-# grok-mcp
+# grok2api-mcp
 
+[![npm version](https://img.shields.io/npm/v/grok2api-mcp.svg)](https://www.npmjs.com/package/grok2api-mcp)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D18-green.svg)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
 
 A Node.js/TypeScript-based **MCP (Model Context Protocol) Server** that provides an interface to the [Grok AI API](https://x.ai/) (X/Twitter's AI model). This server runs over stdio and acts as a bridge between MCP clients (like Claude Desktop) and Grok's OpenAI-compatible API endpoints.
 
@@ -22,9 +22,24 @@ A Node.js/TypeScript-based **MCP (Model Context Protocol) Server** that provides
 
 ## Installation
 
+### Quick Start with npx
+
 ```bash
-git clone https://github.com/your-username/grok-mcp.git
-cd grok-mcp
+npx grok2api-mcp
+```
+
+### Global Installation
+
+```bash
+npm install -g grok2api-mcp
+grok2api-mcp
+```
+
+### From Source
+
+```bash
+git clone https://github.com/1WorldCapture/grok2api-mcp.git
+cd grok2api-mcp
 npm install
 npm run build
 ```
@@ -67,7 +82,7 @@ The server automatically handles `/v1` path normalization to avoid duplicate pat
 ### Running the Server
 
 ```bash
-GROK_BASE_URL=https://api.x.ai GROK_API_TOKEN=your-token node dist/index.js
+GROK_BASE_URL=https://api.x.ai GROK_API_TOKEN=your-token npx grok2api-mcp
 ```
 
 ### Development Mode
@@ -87,8 +102,24 @@ Add the following to your Claude Desktop configuration file:
 {
   "mcpServers": {
     "grok": {
-      "command": "node",
-      "args": ["/path/to/grok-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "grok2api-mcp"],
+      "env": {
+        "GROK_BASE_URL": "https://api.x.ai",
+        "GROK_API_TOKEN": "your-api-token"
+      }
+    }
+  }
+}
+```
+
+Or with global installation:
+
+```json
+{
+  "mcpServers": {
+    "grok": {
+      "command": "grok2api-mcp",
       "env": {
         "GROK_BASE_URL": "https://api.x.ai",
         "GROK_API_TOKEN": "your-api-token"
@@ -135,7 +166,7 @@ Generate videos using Grok's video generation API.
 ## Project Structure
 
 ```
-grok-mcp/
+grok2api-mcp/
 ├── src/
 │   ├── index.ts        # Main entry point - MCP server setup
 │   ├── config.ts       # Environment variable loading and validation
